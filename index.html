@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> D I C ESSENZA | Perfumería de Lujo</title>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo"> D I C ESSENZA</a>
+      
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link">Inicio</a>
+        <a href="#catalogo" class="nav-link">Catálogo</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#inventario" class="nav-link">Inventario</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cart-btn" aria-label="Ver Carrito">
+          <span>🛒 Carrito</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">El Arte de la Alta Perfumería</h1>
+      <p class="hero-subtitle">Descubre fragancias exclusivas diseñadas para cautivar tus sentidos y perdurar en el tiempo.</p>
+      <a href="#catalogo" class="btn btn-primary">Explorar Colección</a>
+    </div>
+  </section>
+
+  <!-- Seccion Catalogo -->
+  <section class="catalog-section" id="catalogo">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Nuestro Catálogo</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <!-- Filtros y Buscador -->
+      <div class="controls-container">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Buscar perfume por nombre o marca...">
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-category="todos">Todos</button>
+          <button class="filter-btn" data-category="hombre">Hombre</button>
+          <button class="filter-btn" data-category="mujer">Mujer</button>
+          <button class="filter-btn" data-category="unisex">niños</button>
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div class="products-grid" id="products-grid">
+        <!-- Los productos se generan mediante JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Seccion Inventario / Tabla -->
+  <section class="inventory-section" id="inventario">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Control de Inventario</h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="table-responsive">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Marca</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body">
+            <!-- Filas dinámicas generadas por JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seccion Nosotros -->
+  <section class="about-section" id="nosotros">
+    <div class="container about-container">
+      <div class="about-text">
+        <h2 class="section-title left-align">Sobre ESSENZA</h2>
+        <div class="title-underline left-align"></div>
+        <p>En ESSENZA, transformamos esencias únicas en experiencias inolvidables. Nos dedicamos a la curaduría de fragancias finas de las casas perfumeras más prestigiosas del mundo.</p>
+        <p>Cada botella en nuestra colección representa la combinación perfecta entre elegancia clásica, modernidad sofisticada y una fijación excepcional.</p>
+      </div>
+      <div class="about-highlight">
+        <div class="highlight-card">
+          <h3>+100</h3>
+          <p>Fragancias de Lujo</p>
+        </div>
+        <div class="highlight-card">
+          <h3>100%</h3>
+          <p>Productos Originales</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seccion Contacto -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="title-underline"></div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="form-group">
+          <label for="name">Nombre Completo</label>
+          <input type="text" id="name" required placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label for="email">Correo Electrónico</label>
+          <input type="email" id="email" required placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Mensaje</label>
+          <textarea id="message" rows="5" required placeholder="¿En qué podemos ayudarte?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enviar Mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modal del Carrito -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Tu Carrito de Compras</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="cart-items">
+        <!-- Elementos del carrito cargados por JS -->
+      </div>
+      <div class="modal-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cart-total-price">$0.00</span>
+        </div>
+        <button class="btn btn-primary btn-block" id="checkout-btn">Finalizar Compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="logo">ESSENZA</span>
+        <p>Alta Perfumería y Elegancia Minimalista.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 ESSENZA. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
